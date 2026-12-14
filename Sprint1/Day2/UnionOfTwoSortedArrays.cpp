@@ -129,3 +129,126 @@ public:
         return ans ;
     }
 };
+
+
+
+// another apporoach 
+
+class Solution {
+public:
+    vector<int> unionArray(vector<int>& nums1, vector<int>& nums2) {
+        int i=0;
+        int j=0;
+        vector<int> answer ;
+        int count =0;
+        while(i<nums1.size() && j<nums2.size())
+        {
+            if(nums1[i]>nums2[j])
+            {
+                if(count ==0)
+                {
+                    answer.push_back(nums2[j++]);
+                    count ++;
+                }
+                else
+                {
+                    if(nums2[j]==answer[count-1])
+                    {
+                        j++;
+                    }
+                    else
+                    {
+                        answer.push_back(nums2[j++]);
+                        count ++;
+                    }
+                }
+            }
+            else if( nums1[i]<nums2[j])
+            {
+                if(count ==0 )
+                {
+                    answer.push_back(nums1[i++]);
+                    count ++;
+                }
+                else
+                {
+                    if(nums1[i]==answer[count-1])
+                    {
+                        i++;
+                    }
+                    else
+                    {
+                        answer.push_back(nums1[i++]);
+                        count ++;
+                    }
+                }
+            }
+            else
+            {
+                if(count ==0)
+                {
+                    answer.push_back(nums1[i++]);
+                    count ++;
+                }
+                else 
+                {
+                    if(nums1[i]==answer[count-1])
+                    {
+                        i++;
+                    }
+                    else
+                    {
+                        answer.push_back(nums1[i++]);
+                        count ++;
+                    }
+                }
+                j++;
+            }
+        }
+
+        
+        while(i<nums1.size())
+        {
+            if(count ==0)
+            {
+                answer.push_back(nums1[i++]);
+                count ++;
+            }
+            else
+            {
+                if(nums1[i]==answer[count-1])
+                {
+                    i++;
+                }
+                else
+                {
+                    answer.push_back(nums1[i++]); 
+                    count++;    
+                }
+            }
+        }
+         
+        while(j<nums2.size())
+        {
+            if(count ==0)
+            {
+                answer.push_back(nums2[j++]);
+                count ++;
+            }
+            else
+            {
+                if(nums2[j]==answer[count-1])
+                {
+                    j++;
+                }
+                else
+                {
+                    answer.push_back(nums2[j++]); 
+                    count++;    
+                }
+            }
+        }
+        
+        return answer;
+    }
+};
